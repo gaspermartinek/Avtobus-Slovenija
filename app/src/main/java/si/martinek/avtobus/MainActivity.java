@@ -44,7 +44,7 @@ public class MainActivity extends Activity {
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
-            @Override
+            
 public void onPageFinished(WebView view, String url) {
     super.onPageFinished(view, url);
 
