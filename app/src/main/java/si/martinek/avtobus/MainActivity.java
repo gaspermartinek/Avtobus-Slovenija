@@ -62,7 +62,8 @@ public void onPageFinished(WebView view, String url) {
         "new MutationObserver(hideDownload).observe(document.body,{childList:true,subtree:true});" +
         "})();", null
     );
-
+}
+@Override 
             public boolean shouldOverrideUrlLoading(
                 WebView view,
                 WebResourceRequest request
