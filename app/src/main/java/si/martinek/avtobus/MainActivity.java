@@ -44,6 +44,25 @@ public class MainActivity extends Activity {
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
+            @Override
+public void onPageFinished(WebView view, String url) {
+    super.onPageFinished(view, url);
+
+    view.evaluateJavascript(
+        "(function() {" +
+        "function hideDownload() {" +
+        "document.querySelectorAll('button,a').forEach(function(el) {" +
+        "var t = (el.textContent + ' ' + (el.title || '') + ' ' + (el.getAttribute('aria-label') || '')).toLowerCase();" +
+        "if(t.includes('download') || t.includes('prenesi aplikacijo') || t.includes('namesti aplikacijo')) {" +
+        "el.style.setProperty('display','none','important');" +
+        "}" +
+        "});" +
+        "}" +
+        "hideDownload();" +
+        "new MutationObserver(hideDownload).observe(document.body,{childList:true,subtree:true});" +
+        "})();", null
+    );
+
             public boolean shouldOverrideUrlLoading(
                 WebView view,
                 WebResourceRequest request
